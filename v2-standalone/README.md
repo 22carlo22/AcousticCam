@@ -33,22 +33,27 @@ You can tune the device through a menu to isolate different sound sources. Each 
 
 ## Freq (Hz)
 Every sound source has a characteristic frequency profile. If the user knows a source's dominant frequencies, it can be isolated and ignore other noises since this feature acts as a bandpass filter. 
+
 <img width="299" height="113" alt="Screenshot 2026-12-17 141428" src="https://github.com/user-attachments/assets/1a5988d8-402d-44a6-b95f-a5bc1b4170f9" />
 
 ## Blob
 With only four microphones, low frequencies naturally produce a blurry heatmap. The Blob parameter helps trim this excess blur.
+
 <img width="296" height="119" alt="Screenshot 2026-12-17 141525" src="https://github.com/user-attachments/assets/c2b25741-24a3-47ca-b6a4-c568dfe1d290" />
 
 ## Clean
 It's stripping away that interference to reveal the localized sources underneath. Put simply, it answers the question: "If I remove the dominant sound, what else can I hear?" 
+
 <img width="300" height="123" alt="Screenshot 2026-12-17 141556" src="https://github.com/user-attachments/assets/54cf5568-c166-4daa-9545-673da174aa1d" />
 
 ## Smooth
 Room echoes and background noise can make the heatmap jump around. Applying a smoothing filter reduces flicker and keeps the display steady on continuous sounds. 
+
 <img width="298" height="107" alt="Screenshot 2026-12-17 141635" src="https://github.com/user-attachments/assets/32bcd7b3-baa5-46c7-98c1-2becf2783482" />
 
 ## Peak
 This parameter is for visuals. It filters out faint sounds and further reduces heatmap area; increasing it lets the device display only dominant sounds. 
+
 <img width="300" height="115" alt="Screenshot 2026-12-17 141704" src="https://github.com/user-attachments/assets/d86a13d0-2a59-4515-8f6d-454cd4baada1" />
 
 # Architecture
