@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/679f1474-d91b-4060-bb7e-74cd026f24e4
 
 https://github.com/user-attachments/assets/36513254-7afe-4839-9fa8-cda1f772dea1
 
-# About the Parameters
+# About the Menu
 You can tune the device through a menu of configurable parameters to adapt to different environments. Each parameter is described below.
 
 ## Freq (Hz)
