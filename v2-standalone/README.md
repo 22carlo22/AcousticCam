@@ -56,9 +56,9 @@ This parameter is for visuals. It filters out faint sounds and further reduces h
 
 # Architecture
 ## Hardware 
-<img width="3135" height="2290" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
+<img width="1000" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
 
-<img width="3472" height="2754" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
+<img width="1000" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
 
 Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. Aside from this processor, four external components make up the device:
 
@@ -82,10 +82,12 @@ The software pipeline is shown below. To take full advantage of the MCU's throug
 <img width="562" height="352" alt="Acoustic Audio drawio (2)" src="https://github.com/user-attachments/assets/946e594a-2938-446b-9675-00b5f6756094" />
 
 Data flows as follows:
+
 1. Core 0 (FFT and beamforming): Audio from the two I2S interfaces is converted to the frequency domain in Mic.cpp and passed to beamforming routines in PairMics.cpp and ArrayMic.cpp via beamform(). The output is a 3D beamform matrix B(x,y,f) with values from 0 to 1, representing confidence that sound at frequency f originates from coordinate (x,y).
 2. Core 1 (Integration, overlay, and UI): The beamform matrix and camera frame captured via DVP are passed to Core 1. ArrayMic.cpp integrates the matrix via integrate() to produce a 2D sound-energy map I(x,y). Heatmap.cpp converts this I(x,y) to color and overlay it onto the camera frame. Core 1 also handles MenuUi.cpp and RotaryEncoder.cpp, outputting a QVGA frame in RGB565 format that Display.cpp transfers asynchronously to the screen using hardware SPI and DMA.
 
 The cores, I2S, DVP, and SPI run in parallel. Because heavy computation lives on the two cores, boosting FPS comes down to optimizing code on Core 0 and Core 1. The following covers how:
+
 - Standard beamforming processes frequencies up to the Nyquist limit—here 15 kHz, matching the upper detection range of the INMP441 microphone. Processing the full band is expensive and hurts heatmap quality: microphone spacing limits accurate spatial estimation to a narrower band: lower frequencies make the heatmap blurrier, while higher frequencies cause spatial aliasing and phantom sources.. The firmware automatically picks an optimal band—here 2 kHz to 4 kHz. Narrowing the span from 15 kHz to a 2 kHz bandwidth cuts frequency-domain computation by 7.5x, reducing execution time on both cores.
 - Computing steering vectors (or theoretical phases) per frequency and coordinate requires trigonometric functions, which adds heavy overhead inside tight 3D loops. Using the ESP32's PSRAM, the firmware precomputes them into a look-up table (LUT), replacing trig calls in the inner loop with simple floating-point additions and multiplications.
 - Heatmap.cpp maps intensity values I(x,y) to RGB565 colors. A naive approach uses if/else branches for color thresholds and linear interpolation to scale channel brightness, which can trigger branch mispredictions or pipeline stalls inside tight pixel loops. Precomputing the color map into a PSRAM LUT removes runtime branching and interpolation per pixel, so each core can look up RGB565 values directly from I(x,y).
