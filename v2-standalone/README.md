@@ -1,33 +1,27 @@
 # Description 
-This section is still a work in progress. Unlike Version 1, which relies on a Python script to handle heavy calculations, the main goal of Version 2 is to do all processing directly on the ESP32. This will make it a fully portable, standalone acoustic camera!
-Below is the planned hardware list and project design.
+Unlike Version 1, which relies on a Python script on an external device for heavy processing, Version 2 runs all calculations directly on the ESP32—making it a portable, standalone acoustic camera. Right now, the hardware is hand-soldered, though I might design a custom PCB in the future.
 
-# Parts 
+# Quick Navigation
 
-1. Freenove ESP32-S3 CAM Board: Includes a built-in camera interface and 2 available hardware I2S peripherals. Also, it is equipped with SIMD!
+(Navigation here)
 
-<img width="276" height="456" alt="unnamed" src="https://github.com/user-attachments/assets/013bf5b2-034d-4069-9390-df3399246dda" />
 
-2. 4x INMP441: supports I2S protocol.
+# About the Device
+The device is plug-and-play—once powered on, it immediately begins detecting sound sources using its default settings. A multi-color heatmap overlays the live video feed to indicate the probability that a sound originates from a given location, with white representing the highest confidence (Figure 1).
 
-<img width="193" height="155" alt="unnamed (1)" src="https://github.com/user-attachments/assets/58bdedbd-dcb6-480f-b1e1-395d43c584f2" />
+<figure align="center">
+<img width="235" height="183" alt="unnamed (8)" src="https://github.com/user-attachments/assets/d72b74e7-ceaa-4518-a799-c724815c6a1f" />
+<figcaption><em>Figure 1: An MP3 player and earbud, with a menu visible.</em></figcaption>
+</figure>
 
-3. Waveshare 2inch LCD Display: supports SPI communication.
+In the top-left corner of the display, a menu appears whenever the rotary encoder is used and automatically hides after a period of inactivity. Users navigate the menu by rotating counterclockwise to scroll up, rotating clockwise to scroll down, and pressing the encoder to select an option. Sections below summarizes each of the options and how it tunes the device for different sounds. 
 
-<img width="272" height="225" alt="unnamed (2)" src="https://github.com/user-attachments/assets/5e713609-568c-4c80-adcf-87ff1bd98039" />
+# Results 
+Here I perpared some short clips. 
 
-4. Rotary Encoder: Provides physical user controls.
+ 
 
-<img width="285" height="293" alt="unnamed (3)" src="https://github.com/user-attachments/assets/4c0de1c2-b756-465b-8eb9-bfecf3c7e451" />
 
-# Plan 
 
-My plan uses the ESP32’s dual cores and hardware features to split up tasks so everything runs smoothly at the same time (shown in the diagram below) . The microphones collect audio in the background using I2S, while the camera captures live video frames directly in color RGB format. Core 0 handles all the heavy audio math, calculating where the sound is coming from as soon as new sound data arrives. Meanwhile, Core 1 takes those calculated sound locations and draws a heat map directly on top of the live camera picture. Once that combined frame is ready, the SPI DMA streams the image straight to the screen.
-
-<img width="690" height="352" alt="Acoustic Audio drawio (1)" src="https://github.com/user-attachments/assets/999db6cc-8ece-4755-9aac-7e80a46e95b9" />
-
-To keep this loop running continuously, I will use double buffers using FreeRTOS queues. The timing for each stage breaks down logically: collecting 1024 audio samples at 30 kHz takes about 34 ms, capturing a full QVGA RGB picture takes roughly 50 ms, and pushing that finished frame to the TFT screen over SPI takes about 30 ms. Because the camera frame capture is our biggest bottleneck at 50 ms, my main target is to keep both the audio math on Core 0 and the heatmap rendering on Core 1 under 50 ms each. As long as the processing steps complete within that window, the entire system will run at a steady 20 fps.
-
-To keep processing as fast as possible, I'll use the esp-dsp library. I'm starting with 32-bit floating-point math to see if it meets the 50 ms target. If floating-point turns out to be too slow, I'll switch strictly to 16-bit integers to take advantage of hardware SIMD vector processing.
 
 
