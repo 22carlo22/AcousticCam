@@ -5,19 +5,21 @@ Unlike Version 1, which relies on a Python script on an external device for heav
 
 (Navigation here)
 
+# Results
+If you're curious how each parameter affects the heatmap, check it out [here](../v1-prototype/README.md#results).
 
-# About the Device
-The device is plug-and-play—once powered on, it immediately begins detecting sound sources using its default settings. A multi-color heatmap overlays the live video feed to indicate the probability that a sound originates from a given location, with white representing the highest confidence (Figure 1).
+1. MP3 player and an earbud. Identifying which one is producing the higher frequency.
 
-<figure align="center">
- <img width="235" height="183" alt="unnamed (8)" src="https://github.com/user-attachments/assets/d72b74e7-ceaa-4518-a799-c724815c6a1f" />
- <figcaption><em>Figure 1: An MP3 player and earbud, with a menu visible.</em></figcaption>
-</figure>
+https://github.com/user-attachments/assets/24f99fed-60e8-41b0-b067-5f120f2ecfae
 
-In the top-left corner of the display, a menu appears whenever the rotary encoder is used and automatically hides after a period of inactivity. Users navigate the menu by rotating counterclockwise to scroll up, rotating clockwise to scroll down, and pressing the encoder to select an option. Sections below summarizes each of the options and how it tunes the device for different sounds. 
+3. MP3 player. Uncovering weak sound sources like echo.
+4. Simple Tapping. Detecting transient but periodic sound. 
+5. Vacuum Roomba. A moving source.
+6. Electric Shaver. Mechanical vibration.
 
-# Results 
-Here I perpared some short clips. 
+# About the Parameters
+test
+
 
  
 
