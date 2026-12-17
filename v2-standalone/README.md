@@ -56,9 +56,9 @@ This parameter is for visuals. It filters out faint sounds and further reduces h
 
 # Architecture
 ## Hardware 
-<img width="1000" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
+<img width="500" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
 
-<img width="1000" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
+<img width="500" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
 
 Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. Aside from this processor, four external components make up the device:
 
