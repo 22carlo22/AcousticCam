@@ -32,7 +32,7 @@ You can tune the device through a menu of configurable parameters to adapt to di
 ## Freq (Hz)
 Every sound source has a characteristic frequency profile. If the user knows a source's dominant frequencies, it can be isolated and ignore other noises since this feature acts as a bandpass filter. 
 
-<img width="299" height="113" alt="Screenshot 2026-12-17 141428" src="https://github.com/user-attachments/assets/1a5988d8-402d-44a6-b95f-a5bc1b4170f9" />
+<img width="500" alt="Screenshot 2026-12-17 141428" src="https://github.com/user-attachments/assets/1a5988d8-402d-44a6-b95f-a5bc1b4170f9" />
 
 ## Blob
 With only four microphones, low frequencies naturally produce a blurry heatmap. The Blob parameter helps trim this excess blur.
