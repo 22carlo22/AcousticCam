@@ -56,19 +56,21 @@ This parameter is for visuals. It filters out faint sounds and further reduces h
 
 # Architecture
 ## Hardware 
+Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. The actual device is shown below, 
+
 <img width="500" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
 
 <img width="500" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
 
-Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. Aside from this processor, four external components make up the device:
+Aside from this processor, four external components make up the device:
 
 1. Array Mics: Four INMP441 mics capture sound simultaneously using the ESP32-S3's two independent I2S peripherals. Synchronization is achieved using a master-slave configuration, where one I2S peripheral shares its clock with the other. Because the ESP32-S3 is a 3.3V processor, the mics are powered directly from the 3.3V MCU supply to avoid damaging its pins.
 
-<img width="929" height="539" alt="i2s" src="https://github.com/user-attachments/assets/d739cedd-7215-4b4d-91bc-18a7c762319c" />
+<img width="500" alt="i2s" src="https://github.com/user-attachments/assets/d739cedd-7215-4b4d-91bc-18a7c762319c" />
 
 2. Waveshare 2inch LCD Display: Image data is sent to the display over an SPI peripheral. Notice that the display is powered from the 5V supply rather than the MCU supply because the 3.3V rail has limited current capacity; with four mics already connected, powering the display from 3.3V could cause instability or prevent it from turning on.
 
-<img width="827" height="383" alt="lcd" src="https://github.com/user-attachments/assets/9ecceb66-eafc-4b17-96a0-c298704270ee" />
+<img width="500" alt="lcd" src="https://github.com/user-attachments/assets/9ecceb66-eafc-4b17-96a0-c298704270ee" />
 
 3. Rotary encoder: Tthe ESP32-S3 reads the encoder through GPIO pins configured with internal pull-up resistors. Because the signals can float at times, enabling the internal pull-up resistors is crucial.
 
@@ -80,6 +82,7 @@ Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, a
 The software pipeline is shown below. To take full advantage of the MCU's throughput, the workload is evenly distributed between Core 0 and Core 1. Data is passed between stages using a double-buffering scheme built on FreeRTOS queues.
 
 <img width="562" height="352" alt="Acoustic Audio drawio (2)" src="https://github.com/user-attachments/assets/946e594a-2938-446b-9675-00b5f6756094" />
+
 
 Data flows as follows:
 
