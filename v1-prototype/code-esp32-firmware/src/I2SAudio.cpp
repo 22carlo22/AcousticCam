@@ -53,8 +53,14 @@ void I2SAudio::init() {
     i2s_stop(I2S_NUM_0);
     i2s_stop(I2S_NUM_1);
 
-    REG_SET_BIT(SYSTEM_PERIP_RST_EN1_REG, SYSTEM_I2S0_RST | SYSTEM_I2S1_RST);
-    REG_CLR_BIT(SYSTEM_PERIP_RST_EN1_REG, SYSTEM_I2S0_RST | SYSTEM_I2S1_RST);
+    I2S0.rx_conf.rx_fifo_reset = 1;
+    I2S0.rx_conf.rx_fifo_reset = 0;
+
+    I2S1.rx_conf.rx_fifo_reset = 1;
+    I2S1.rx_conf.rx_fifo_reset = 0;
+
+    i2s_zero_dma_buffer(I2S_NUM_0);
+    i2s_zero_dma_buffer(I2S_NUM_1);
 
     // Start slave first so it is primed to lock onto the master's clock instantly
     i2s_start(I2S_NUM_1); 
