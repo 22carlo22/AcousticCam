@@ -110,6 +110,7 @@ class MenuUi{
         int selected_widget_ = 0;
     
     public:
+    
         template <size_t N>
         MenuUi(size_t x, size_t y, float size, Widget* (&widgets)[N]) : x_(x), y_(y), size_(size) {
             widgets_.init(widgets, N);

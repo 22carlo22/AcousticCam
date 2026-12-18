@@ -6,10 +6,10 @@ void RotaryEncoder::SignalDebouncer::init(int8_t pin, size_t edge){
     this->edge = edge;
 
     pinMode(pin, INPUT_PULLUP);
+
+    // Initialize the debouncer state based on the current pin reading.
     this->state = digitalRead(pin);
-                        
-    this->counter = (this->state == HIGH) ? edge : 0;
-                        
+    this->counter = (this->state == HIGH) ? edge : 0;            
     this->signal_hist = (this->state == HIGH) ? 0xFF : 0x00;
                         
     this->is_rising = false;
@@ -19,6 +19,7 @@ void RotaryEncoder::SignalDebouncer::init(int8_t pin, size_t edge){
 void RotaryEncoder::SignalDebouncer::update(){
     bool reading = digitalRead(pin);
 
+    // Apply low pass filter. 
     if (reading && counter < edge) {
         counter++;
     } else if (!reading && counter > 0) {
@@ -31,11 +32,10 @@ void RotaryEncoder::SignalDebouncer::update(){
         state = LOW;
     }
 
+    // Detect edges.
     signal_hist = (signal_hist << 1) | (state ? 1 : 0);
-
     bool prev_state = bitRead(signal_hist, 1);
     bool curr_state = bitRead(signal_hist, 0);
-
     is_rising  = (!prev_state &&  curr_state); 
     is_falling = ( prev_state && !curr_state); 
 }
@@ -66,11 +66,13 @@ void RotaryEncoder::perform(){
 
         Event event;
 
+        // Check if the button was pressed. 
         if(sw.is_falling){
             event = Event::ButtonPressed;
             xQueueSend(queue, &event, 0);
         }
 
+        // Check if the encoder was rotated.
         if(a.is_rising){
             if(b.state == LOW){
                 event = Event::CounterClockwise;
@@ -81,7 +83,6 @@ void RotaryEncoder::perform(){
                 xQueueSend(queue, &event, 0);
             }
         }
-
         vTaskDelay(pdMS_TO_TICKS(Config::RotaryEncoder::tickMs)); 
     }
 }

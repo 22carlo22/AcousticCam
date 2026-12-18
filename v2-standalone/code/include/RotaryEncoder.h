@@ -3,8 +3,11 @@
 #include <Arduino.h>
 #include "driver/gpio.h"
 
+
+// A simple timer-based rotary encoder driver. Produces events in a queue. 
 class RotaryEncoder{
     private:
+        // Considers a signal to be stable if it remains the same for N consecutive samples.
         class SignalDebouncer{
             private: 
                 uint8_t signal_hist;
@@ -23,11 +26,11 @@ class RotaryEncoder{
 
         };
 
+        // Task running in the background to poll the encoder.
         static void task(void* param){
             RotaryEncoder* instance = static_cast<RotaryEncoder*>(param);
             instance->perform();
         } 
-
         void perform();
 
     public: 

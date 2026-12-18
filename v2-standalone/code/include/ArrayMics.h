@@ -5,7 +5,7 @@
 #include "Config.h"
 
 
-
+// Generates Intensity(x, y).
 class ArrayMics{
     private:
         Utility::PointerWrapper3D<float> smooth_beamform_;
@@ -15,7 +15,7 @@ class ArrayMics{
         std::array<float, Config::Audio::samples> freq_weight_;
 
     public:
-        // Best bin frequency range for the mic array. It will only do calculations in this range to avoid spatial aliasing and cloudy heatmap.
+        // Best bin frequency range for the mic array. It will only do calculations in this range to avoid spatial aliasing and cloudy heatmap, as well as to not exhaust the volatile memory.
         Utility::_1D<size_t, 2> best_freq;
 
         template <size_t N>
@@ -36,7 +36,7 @@ class ArrayMics{
             float peak = Config::Beamform::peak
         );
 
-        // Reserves memory for the Beamform(x, y, k) in PSRAM. 
+        // Reserves memory for the Beamform(x, y, k) in PSRAM. Memory size is based on the best frequency range to be detected. 
         Utility::PointerWrapper3D<float> alloc_beamform();
         
         // (Beamform_m1_m2(x, y, k) + Beamform_m1_m3(x, y, k) + ... ) / N_pair * Bandpass(k) => Beamform(x, y, k)

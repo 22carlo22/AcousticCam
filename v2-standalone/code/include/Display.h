@@ -19,6 +19,6 @@ private:
 public:
     esp_err_t init();
 
-    // Sends the image (assuming RGB565 format) to the display with DMA, only if the image matches the same dimension as the display.
+    // Sends the image (assuming RGB565 format and same endianness as the core) to the display with DMA, only if the image matches the same dimension as the display.
     esp_err_t update(Utility::PointerWrapper2D<uint16_t> img);
 };

@@ -6,27 +6,24 @@ esp_err_t Cam::init() {
 
     camera_config_t config{};
     
-    // PWM channel/timer used to drive the camera's XCLK pin.
     config.ledc_channel = LEDC_CHANNEL_0;
     config.ledc_timer = LEDC_TIMER_0;
     
-    // 8-bit parallel data bus pins.
-    config.pin_d0 = Config::Camera::y2Pin;
-    config.pin_d1 = Config::Camera::y3Pin;
-    config.pin_d2 = Config::Camera::y4Pin;
-    config.pin_d3 = Config::Camera::y5Pin;
-    config.pin_d4 = Config::Camera::y6Pin;
-    config.pin_d5 = Config::Camera::y7Pin;
-    config.pin_d6 = Config::Camera::y8Pin;
-    config.pin_d7 = Config::Camera::y9Pin;
-    
-    // Clock, sync, and I2C/SCCB control pins.
+    config.pin_d0 = Config::Camera::d0Pin;
+    config.pin_d1 = Config::Camera::d1Pin;
+    config.pin_d2 = Config::Camera::d2Pin;
+    config.pin_d3 = Config::Camera::d3Pin;
+    config.pin_d4 = Config::Camera::d4Pin;
+    config.pin_d5 = Config::Camera::d5Pin;
+    config.pin_d6 = Config::Camera::d6Pin;
+    config.pin_d7 = Config::Camera::d7Pin;
+
     config.pin_xclk = Config::Camera::xclkPin;
     config.pin_pclk = Config::Camera::pclkPin;
     config.pin_vsync = Config::Camera::vsyncPin;
     config.pin_href = Config::Camera::hrefPin;
-    config.pin_sccb_sda = Config::Camera::siodPin;
-    config.pin_sccb_scl = Config::Camera::siocPin;
+    config.pin_sccb_sda = Config::Camera::sccbSdaPin;
+    config.pin_sccb_scl = Config::Camera::sccbSclPin;
     config.pin_pwdn = Config::Camera::pwdnPin;
     config.pin_reset = Config::Camera::resetPin;
     
@@ -34,12 +31,10 @@ esp_err_t Cam::init() {
     config.frame_size = FRAMESIZE_QVGA;   
     config.pixel_format = PIXFORMAT_RGB565;
 
-    // Grab only when consumer is ready rather than queuing stale frames.
     config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
     config.fb_location = CAMERA_FB_IN_PSRAM; 
-    config.fb_count = Config::Camera::bufCount;                     // Double-buffered queue to prevent frame tearing/drops
+    config.fb_count = Config::Camera::bufCount;                    
     
-    // Initialize ESP camera hardware driver
     esp_err_t error = esp_camera_init(&config);
     if (error) {
         return error;

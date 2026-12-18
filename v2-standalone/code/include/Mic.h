@@ -15,7 +15,7 @@ class Mic {
 
         Mic(Utility::_1D<float, 3> c): coord(c){}; 
 
-        // Must be initialize only once.
+        // Must be initialize only once for all objects.
         static esp_err_t init();
 
         void update(const Utility::_1D<std::int32_t, Config::Audio::samples>& data);

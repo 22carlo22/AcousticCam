@@ -22,7 +22,7 @@ LGFX_ST7789::LGFX_ST7789() {
         cfg.pin_rst          = Config::Display::rstPin;
         cfg.pin_busy         = -1;
 
-        // widthPx and heightPx is the dimension in landscape, but the driver use portrait orientation initially, so we swap the values here.
+        // widthPx and heightPx is the dimension in landscape, but the driver use portrait orientation as default, so we swap the values here.
         cfg.panel_height     = Config::Display::widthPx;
         cfg.panel_width      = Config::Display::heightPx;
         cfg.offset_x         = 0;
@@ -46,13 +46,12 @@ esp_err_t Display::init() {
     return ESP_OK;
 }
 
-// Sends the image to the display with DMA, only if the image matches the same dimension as the display. The image is assumed to be in RGB565 format.
 esp_err_t Display::update(Utility::PointerWrapper2D<uint16_t> img) {
     if(img.shape[0] != tft_.height() || img.shape[1] != tft_.width()){
         return ESP_ERR_INVALID_ARG;
     }
 
-    tft_.startWrite();
+    tft_.startWrite(); 
     tft_.pushImageDMA(0, 0, img.shape[1], img.shape[0], reinterpret_cast<lgfx::rgb565_t*>(img.ptr));
     tft_.waitDMA();
     tft_.endWrite();

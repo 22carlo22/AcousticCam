@@ -125,7 +125,7 @@ void MenuUi::update(Utility::PointerWrapper2D<uint16_t> img, std::optional<Rotar
     sprite.setBuffer(img.ptr, img.shape[1], img.shape[0]);
     sprite.setRotation(Config::Menu::rotation);
 
-    // If there is no event from the rotary encoder for while now, make the menu invisible and show the fps.
+    // If there is no event from the rotary encoder for a while now, make the menu invisible and show the fps.
     if(state_ == State::Idle){    
         sprite.setCursor(x_, y_);              
         sprite.setTextSize(size_);

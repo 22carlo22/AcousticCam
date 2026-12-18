@@ -10,12 +10,12 @@ esp_err_t PairMics::init(Utility::_1D<size_t, 2> bandpass, float scalar){
     strict_freq_ = bandpass;
     size_t freq_size = (bandpass[1]-bandpass[0]+1);
     
+    // Initialize the steering vector. 
     float* ptr = (float*) ps_malloc(sizeof(float)*Config::Beamform::resY*Config::Beamform::resX*freq_size*2);
     if(ptr == nullptr){
         return ESP_ERR_NO_MEM;
     }
     steering_.init(ptr, {Config::Beamform::resY, Config::Beamform::resX, freq_size, 2});
-
     offset_beamform_ = scalar/2; 
     const DelayT& delay = get_delay();
     for(size_t y = 0; y < Config::Beamform::resY; y++){
@@ -92,6 +92,7 @@ esp_err_t PairMics::add_beamform(Utility::PointerWrapper3D<float>& beamform, Uti
         return ESP_ERR_INVALID_ARG;
     }
 
+    // Cross specturm.
     memset(cross_spectrum_.data()->data(), 0, sizeof(cross_spectrum_));    
     for(size_t k = bandpass[0]; k <= bandpass[1]; k++){
         float real = mic1_.phase[k][0]*mic2_.phase[k][0] + mic1_.phase[k][1]*mic2_.phase[k][1];
@@ -100,6 +101,7 @@ esp_err_t PairMics::add_beamform(Utility::PointerWrapper3D<float>& beamform, Uti
         cross_spectrum_[k][1] = imag;
     }
 
+    // Beamform. 
     for(size_t y = 0; y < Config::Beamform::resY; y++){
         for(size_t x = 0; x < Config::Beamform::resX; x++){
             for(size_t k = strict_freq_[0]; k <= strict_freq_[1]; k++){

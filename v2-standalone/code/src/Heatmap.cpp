@@ -53,18 +53,18 @@ void Heatmap::overlay(Utility::PointerWrapper2D<uint16_t> img, const Utility::_2
             int heat_y = y * intensity.size() / img.shape[0]; 
             float weight = intensity[heat_y][heat_x]; 
 
+            // Find the corresponding color based on the Intensity(x, y).
             uint8_t i = static_cast<uint8_t>(255.0f*weight);
             float heat_r = rgb_lut[i][0]; 
             float heat_g = rgb_lut[i][1];
             float heat_b = rgb_lut[i][2];
 
+            // Overlay it with the image.
             uint16_t color = img.at(y, x);
             float img_r = static_cast<float>((color >> 11) & ((1U << 5) - 1));
             float img_g = static_cast<float>((color >> 5) & ((1U << 6) - 1));
             float img_b = static_cast<float>(color & ((1U << 5) - 1));
-            
             float alpha = Config::Beamform::alphaHeatmap * weight;
-            
             img_r = (1-alpha)*img_r + alpha*heat_r;
             img_g = (1-alpha)*img_g + alpha*heat_g;
             img_b = (1-alpha)*img_b + alpha*heat_b;

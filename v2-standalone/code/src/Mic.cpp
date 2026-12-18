@@ -16,16 +16,19 @@ esp_err_t Mic::init() {
 }
 
 void Mic::update(const Utility::_1D<std::int32_t, Config::Audio::samples>& data) {
+    // Apply FFT
     for(size_t i = 0; i < Config::Audio::samples; i++) {
         float sample = (float) data[i]; 
-        sample *= hann[i];
+        sample *= hann[i];   
         phase[i][0] = sample;
         phase[i][1] = 0.0f;
     }
-
     dsps_fft2r_fc32(phase.data()->data(), phase.size());
     dsps_bit_rev_fc32(phase.data()->data(), phase.size());
 
+
+
+    // Find Magnitude(k) and Phase(k).
     for (size_t i = 0; i < Config::Audio::samples; i++) {
         float real = phase[i][0];
         float imag = phase[i][1];
