@@ -110,7 +110,7 @@ A LUT is also used to reduce the execution time of Core 1. As mentioned earlier,
 # Problems Encountered
 Of course, developing this project was not smooth sailing. I encountered many problems, most of which are embedded-related issues that a novice like me might run into. I discuss some of them below, and you might find them useful when working with an ESP32 processor. 
 
-## Improper MSynchronization
+## Improper Synchronization
 Initially, the device showed an unexpected beamforming bias: a sound source centered on the microphone array was localized far off to one side. I later found out the error was due to improper synchronization between the two I2S peripherals rather than the beamforming algorithm itself. Although I initially assumed incoming audio entered the allocated SRAM DMA buffers directly, each I2S peripheral contains a separate internal hardware FIFO that retained stale samples during startup. Explicitly flushing both hardware FIFOs during the sync sequence eliminated the sample offset between channels.
 
 ##  Endianness Mismatch
