@@ -2,6 +2,14 @@
 Unlike Version 1, which relies on a Python script on an external device for heavy processing, Version 2 runs all calculations directly on the ESP32-S3—making it a portable, standalone acoustic camera. Right now, the hardware is hand-soldered, though I might design a custom PCB in the future.
 
 # Quick Navigation
+-[How to Upload the Code](code/README.md)
+-[Results](#results)
+-[Configuring the Device](#configuring-the-device)
+-[Hardware Diagram](#hardware)
+-[Software Architecture](#sofwtware)
+-[Problems Encountered](#problems-encountered)
+-[Current Issues](#current-issues)
+-[Math Stuff Used for Beamforming](../v1-prototype/code-python-script/README.md#how-does-it-work)
 
 (Navigation here)
 
@@ -26,7 +34,7 @@ https://github.com/user-attachments/assets/679f1474-d91b-4060-bb7e-74cd026f24e4
 
 https://github.com/user-attachments/assets/36513254-7afe-4839-9fa8-cda1f772dea1
 
-# About the Menu
+# Configuring the Device
 You can tune the device through a menu of configurable parameters to adapt to different environments. Each parameter is described below.
 
 ## Freq (Hz)
