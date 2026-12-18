@@ -15,7 +15,7 @@ Unlike Version 1, which relies on a Python script on an external device for heav
 # Results
 1. MP3 player + earbud: identifying which one is producing the higher frequency.
 
-https://github.com/user-attachments/assets/24f99fed-60e8-41b0-b067-5f120f2ecfae
+https://github.com/user-attachments/assets/6af46038-52ca-43c8-995d-1d76c1ed1014
 
 2. MP3 player: uncovering weak sound sources like echo.
 
