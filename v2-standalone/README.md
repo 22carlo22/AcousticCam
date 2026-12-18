@@ -6,23 +6,23 @@ Unlike Version 1, which relies on a Python script on an external device for heav
 (Navigation here)
 
 # Results
-1. MP3 player and an earbud. Identifying which one is producing the higher frequency.
+1. MP3 player + earbud: identifying which one is producing the higher frequency.
 
 https://github.com/user-attachments/assets/24f99fed-60e8-41b0-b067-5f120f2ecfae
 
-2. MP3 player. Uncovering weak sound sources like echo.
+2. MP3 player: uncovering weak sound sources like echo.
 
 https://github.com/user-attachments/assets/af37fe66-7e66-486c-997d-5768c015a9e1
 
-3. Simple Tapping. Detecting transient but periodic sound. 
+3. Tapping: detecting transient but periodic sound. 
 
 https://github.com/user-attachments/assets/f2aec61b-622c-47ab-98b0-568282a847b0
 
-4. Vacuum Roomba. A moving source.
+4. Vacuum roomba: detecting a moving source.
 
 https://github.com/user-attachments/assets/679f1474-d91b-4060-bb7e-74cd026f24e4
 
-5. Electric Shaver. Mechanical vibration.
+5. Electric Shaver: detecting mechanical vibrations.
 
 https://github.com/user-attachments/assets/36513254-7afe-4839-9fa8-cda1f772dea1
 
@@ -56,13 +56,14 @@ This parameter is for visuals. It filters out faint sounds and further reduces h
 
 # Architecture
 ## Hardware 
-Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. The actual device is shown below, 
+The actual device is shown below, 
+
+Processing is handled by the ESP32-S3, a dual-core SoC with 8MB of PSRAM, DMA, and hardware floating-point support—features that are crucial for computationally expensive, memory-hungry beamforming. Aside from this processor, four external components make up the device:
 
 <img width="500" alt="PXL_20261209_190535730" src="https://github.com/user-attachments/assets/ce7ed816-d6de-45f8-aaa0-00e692273515" />
 
 <img width="500" alt="PXL_20261209_190524777" src="https://github.com/user-attachments/assets/f625812a-d528-4f2f-8c6e-8b904c36f2e6" />
 
-Aside from this processor, four external components make up the device:
 
 1. Array Mics: Four INMP441 mics capture sound simultaneously using the ESP32-S3's two independent I2S peripherals. Synchronization is achieved using a master-slave configuration, where one I2S peripheral shares its clock with the other. Because the ESP32-S3 is a 3.3V processor, the mics are powered directly from the 3.3V MCU supply to avoid damaging its pins.
 
