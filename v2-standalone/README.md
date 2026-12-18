@@ -79,7 +79,7 @@ The ESP32-S3 reads the encoder through GPIO pins configured with internal pull-u
 ## OV3660 camera
 Images from the camera are sent to the ESP32-S3 through its dedicated built-in camera interface hardware (i.e., DVP).
 
-## Software
+# Software
 The software pipeline is shown below. To take full advantage of the MCU's throughput, the workload is evenly distributed between Core 0 and Core 1. 
 
 <img width="562" height="352" alt="Acoustic Audio drawio (2)" src="https://github.com/user-attachments/assets/946e594a-2938-446b-9675-00b5f6756094" />
