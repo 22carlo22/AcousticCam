@@ -2,16 +2,15 @@
 Unlike Version 1, which relies on a Python script on an external device for heavy processing, Version 2 runs all calculations directly on the ESP32-S3—making it a portable, standalone acoustic camera. Right now, the hardware is hand-soldered, though I might design a custom PCB in the future.
 
 # Quick Navigation
--[How to Upload the Code](code/README.md)
--[Results](#results)
--[Configuring the Device](#configuring-the-device)
--[Hardware Diagram](#hardware)
--[Software Architecture](#sofwtware)
--[Problems Encountered](#problems-encountered)
--[Current Issues](#current-issues)
--[Math Stuff Used for Beamforming](../v1-prototype/code-python-script/README.md#how-does-it-work)
+- [How to Upload the Code](code/README.md)
+- [Results](#results)
+- [Configuring the Device](#configuring-the-device)
+- [Hardware Diagram](#hardware)
+- [Software Architecture](#sofwtware)
+- [Problems Encountered](#problems-encountered)
+- [Current Issues](#current-issues)
+- [Math Stuff Used for Beamforming](../v1-prototype/code-python-script/README.md#how-does-it-work)
 
-(Navigation here)
 
 # Results
 1. MP3 player + earbud: identifying which one is producing the higher frequency.
